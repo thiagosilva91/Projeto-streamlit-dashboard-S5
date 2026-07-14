@@ -6,6 +6,20 @@ import streamlit as st
 car_data = pd.read_csv("vehicles.csv")
 
 # Cabeçalho
+st.title ("🚗 Dashboard de Análise de Veículos Usados")
+
+st.markdown("""
+ Este dashboard permite explorar informações sobre veículos usados, incluindo preços, quilometragem e características dos anúncios.
+
+**Tecnologias utilizadas**
+- Python
+- Pandas
+- Streamlit
+- Plotly
+""")
+
+st.divider()
+
 st.header("Análise de Anúncios de Veículos")
 
 #Descrição
