@@ -20,6 +20,33 @@ st.markdown("""
 
 st.divider()
 
+#KPIs
+total_veiculos = len(car_data)
+
+preco_medio = car_data["price"].mean()
+
+km_medio = car_data["odometer"].mean()
+
+dias_anunciados = car_data["days_listed"].mean()
+
+col1, col2, col3, col4 = st.columns(4)
+
+with col1:
+    st.metric("🚗 Total de anúncios", f"{total_veiculos:,}")
+
+with col2:
+    st.metric("💰 Preço médio", f"US$ {preco_medio:,.0f}")
+
+with col3:
+        st.metric("🛣️ Quilometragem média", f"{km_medio:,.0f}")
+
+with col4:
+        st.metric("📅 Média de dias anunciados", f"{dias_anunciados:.0f}")
+
+st.divider()
+
+
+
 st.header("Análise de Anúncios de Veículos")
 
 #Descrição
