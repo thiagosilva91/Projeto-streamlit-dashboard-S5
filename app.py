@@ -22,6 +22,8 @@ st.markdown("""
 
 st.divider()
 
+st.header("Análise de Anúncios de Veículos")
+
 
 #KPIs médias total
 total_veiculos = len(car_data)
@@ -101,7 +103,7 @@ with col1:
 with col2:
     st.metric(
         "Preço médio",
-        f"$ {filtered_data['price'].mean():,.0f}"
+        f"US$ {filtered_data['price'].mean():,.0f}"
     )
 
 with col3:
@@ -135,32 +137,71 @@ with col6:
     )
 
 
-st.header("Análise de Anúncios de Veículos")
+#Gráfico  de Disperção (Preço x Quilometragem)
+st.subheader("📊 Relação entre Preço e Quilometragem")
 
-#Descrição
-st.write("Este aplicativo permite visualizar informações do conjunto de dados de anúncios de veículos.")
+fig_scatter = px.scatter(
+    filtered_data,
+    x="odometer",
+    y="price",
+    color="condition",
+    hover_name="model",
+    hover_data=["model_year", "days_listed"],
+    title="Preço x Quilometragem"
+)
 
-#Botão para criar histograma
-hist_button = st.button("Criar Histograma")
-if hist_button:
-    st.write("Histograma da quilometragem dos veículos")
-    fig = px.histogram(
-        car_data,
-        x="odometer",
-        title="Distribuição da Quilometragem"
-    )
-    st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(
+    fig_scatter,
+    use_container_width=True,
+    key="grafico_scatter" 
+)
 
-#Botão para criar gráfico de  dispersão
-scatter_button = st.button ("Criar Gráfico de Dispersão")
+#Histograma de preços
+st.subheader("💲 Distribuição dos preços")
 
-if scatter_button:
-    st.write("Gráfico de dispersão entre preço e quilometragem")
-    fig = px.scatter(
-        car_data,
-        x="odometer",
-        y="price",
-        title="Preço x Quilometragem"
-    )
-    st.plotly_chart(fig, use_container_width=True)
+fig_hist = px.histogram(
+    filtered_data,
+    x="price",
+    nbins=30,
+    title="Distribuição dos preços dos veículos"
+)
+
+st.plotly_chart(
+    fig_hist,
+    use_container_width=True,
+    key="grafico_hist"
+ )
+
+#Tabelas de anúncios mais antigos
+st.subheader("🚗 Veículos anunciados há mais tempo")
+
+old_ads = filtered_data.sort_values(
+    by="days_listed",
+    ascending=False
+)
+
+st.dataframe(
+    old_ads[
+        [
+            "model",
+            "model_year",
+            "price",
+            "odometer",
+            "condition",
+            "days_listed"
+        ]
+    ].head(10),
+    use_container_width=True
+)
+
+
+st.subheader("📌 Principais insights")
+
+st.markdown("""
+- A maior parte dos veículos anunciados concentra-se em uma faixa intermediária de preço.
+- Veículos com menor quilometragem tendem a apresentar preços mais elevados.
+- Alguns anúncios permanecem publicados por longos períodos, indicando possível dificuldade de venda.
+- Os filtros permitem comparar diferentes perfis de veículos e suas características.
+""")
+
 
